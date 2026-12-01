@@ -6,8 +6,11 @@ dist/
 .env.local
 .env.*.local
 
-# Local upload staging and credentials
+# Local upload staging, Wrangler state, and credentials
 staging/
+.wrangler/
+.dev.vars
+.dev.vars.*
 .env
 .env.*
 !.env.example

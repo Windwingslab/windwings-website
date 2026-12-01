@@ -1,18 +1,33 @@
 import { ArrowUpRight } from 'lucide-react'
-import { email } from '../data'
 import { useI18n } from '../i18n'
+import { useSite } from '../siteContext'
 
-export function ContactButton({ className = '' }: { className?: string }) {
+export function ContactButton({
+  className = '',
+  source = 'cta',
+  preselectedService,
+  sourceWorkId,
+}: {
+  className?: string
+  source?: string
+  preselectedService?: string
+  sourceWorkId?: string
+}) {
   const { t } = useI18n()
+  const { openContact } = useSite()
   return (
-    <a href={`mailto:${email}`} className={`contact-button group ${className}`}>
+    <button
+      type="button"
+      onClick={() => openContact({ source, preselectedService, sourceWorkId })}
+      className={`contact-button group ${className}`}
+    >
       <span>{t('contactCta')}</span>
       <ArrowUpRight
         size={21}
         aria-hidden="true"
         className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
       />
-    </a>
+    </button>
   )
 }
 

@@ -1,5 +1,7 @@
 import { LocaleProvider, useI18n } from './i18n'
+import { SiteProvider } from './siteContext'
 import { Header } from './components/Header'
+import { ContactDrawer } from './components/ContactDrawer'
 import { Hero } from './sections/Hero'
 import { Marquee } from './sections/Marquee'
 import { About } from './sections/About'
@@ -10,7 +12,9 @@ function Shell() {
   const { t } = useI18n()
   return (
     <>
-      <a href="#about" className="skip-link">{t('skipToContent')}</a>
+      <a href="#about" className="skip-link">
+        {t('skipToContent')}
+      </a>
       <Header />
       <main style={{ overflowX: 'clip' }}>
         <Hero />
@@ -19,6 +23,7 @@ function Shell() {
         <Services />
         <Projects />
       </main>
+      <ContactDrawer />
     </>
   )
 }
@@ -26,7 +31,9 @@ function Shell() {
 export default function App() {
   return (
     <LocaleProvider>
-      <Shell />
+      <SiteProvider>
+        <Shell />
+      </SiteProvider>
     </LocaleProvider>
   )
 }

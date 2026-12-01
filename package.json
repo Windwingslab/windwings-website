@@ -1,23 +1,31 @@
 {
   "name": "windwings-website",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "node scripts/sync-works.mjs && tsc -b && vite build",
+    "build": "node scripts/sync-works.mjs && tsc -b && tsc --noEmit -p tsconfig.worker.json && vite build",
+    "build:ghpages": "node scripts/sync-works.mjs && tsc -b && VITE_TARGET=ghpages vite build",
     "preview": "vite preview --host 127.0.0.1",
+    "cf:types": "wrangler types --env-interface Env worker-configuration.d.ts",
+    "cf:migrate:local": "wrangler d1 migrations apply windwings-website-db --local",
+    "cf:migrate:remote": "wrangler d1 migrations apply windwings-website-db --remote",
+    "cf:deploy": "VITE_TARGET=cloudflare npm run build && wrangler deploy",
     "check": "node scripts/check-site.mjs && npm test",
     "test": "node --test tests/*.test.mjs",
     "check:browser": "node tests/browser-admin.cjs"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
     "framer-motion": "^12.38.0",
     "lucide-react": "^0.344.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.2",
     "@types/node": "^22.0.0",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.0",
@@ -26,6 +34,7 @@
     "postcss": "^8.5.0",
     "tailwindcss": "^3.4.1",
     "typescript": "~5.9.3",
-    "vite": "^6.4.5"
+    "vite": "^6.4.5",
+    "wrangler": "^4.169.1"
   }
 }

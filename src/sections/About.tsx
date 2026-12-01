@@ -4,21 +4,24 @@ import { AssetImage } from '../components/AssetImage'
 import { ContactButton } from '../components/Buttons'
 import { decorations } from '../data'
 import { useI18n } from '../i18n'
+import { useSite } from '../siteContext'
 
 export function About() {
   const { locale, t } = useI18n()
+  const { branding } = useSite()
   return (
     <section id="about" className="about relative flex min-h-screen items-center justify-center text-text">
-      {decorations.map((src, index) => (
-        <AssetImage
-          key={src}
-          src={src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className={`about-deco about-deco-${index + 1}`}
-        />
-      ))}
+      {branding.aboutDecoVisible &&
+        decorations.map((src, index) => (
+          <AssetImage
+            key={src}
+            src={src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className={`about-deco about-deco-${index + 1}`}
+          />
+        ))}
       <div className="about-content relative z-10 text-center">
         <FadeIn>
           <span className="eyebrow">{t('aboutEyebrow')}</span>
@@ -31,7 +34,7 @@ export function About() {
           </FadeIn>
         )}
         <FadeIn delay={0.15}>
-          <ContactButton />
+          <ContactButton source="about" />
         </FadeIn>
       </div>
     </section>

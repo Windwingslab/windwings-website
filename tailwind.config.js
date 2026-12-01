@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  content: ['./index.html', './admin/index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -18,11 +18,11 @@ export default {
         steel: '#A8BBD6',
         'mid-warm': '#54423A',
         'mid-cool': '#48515B',
-        // Keep silver alias mapped to brand text for gradual migration
         silver: '#F4F4F2',
       },
       fontFamily: {
         sans: [
+          'Geist Variable',
           'Geist',
           'PingFang SC',
           'HarmonyOS Sans SC',
@@ -32,6 +32,7 @@ export default {
           'sans-serif',
         ],
         mono: [
+          'Geist Mono Variable',
           'Geist Mono',
           'ui-monospace',
           'SFMono-Regular',

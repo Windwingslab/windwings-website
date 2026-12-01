@@ -3,11 +3,15 @@ import { FadeIn } from '../components/FadeIn'
 import { Magnet } from '../components/Magnet'
 import { ContactButton } from '../components/Buttons'
 import { AssetImage } from '../components/AssetImage'
-import { portrait } from '../data'
+import { portrait, resolveMedia } from '../data'
 import { useI18n } from '../i18n'
+import { useSite } from '../siteContext'
 
 export function Hero() {
   const { t } = useI18n()
+  const { branding } = useSite()
+  const portraitSrc = resolveMedia(branding.heroPortraitUrl) || portrait
+
   return (
     <section id="home" className="hero relative text-text">
       <div className="hero-title-wrap">
@@ -21,32 +25,34 @@ export function Hero() {
       <FadeIn className="hero-description" delay={0.25}>
         <span className="eyebrow">{t('heroEyebrow')}</span>
         <p>{t('heroDescription')}</p>
-        <ContactButton />
+        <ContactButton source="hero" />
       </FadeIn>
       <Magnet padding={150} strength={3} className="hero-portrait absolute">
         <figure>
           <AssetImage
-            src={portrait}
+            src={portraitSrc}
             alt={t('portraitAlt')}
             width={620}
             height={740}
             fetchPriority="high"
-            className="portrait-image"
+            className={`portrait-image ${branding.heroPortraitIsPlaceholder ? '' : 'is-studio-photo'}`}
           />
-          <figcaption className="portrait-caption">{t('portraitCaption')}</figcaption>
+          {branding.heroPortraitIsPlaceholder && <figcaption className="portrait-caption">{t('portraitCaption')}</figcaption>}
         </figure>
       </Magnet>
-      <a href="#marquee" className="hero-scroll uppercase tracking-wider">
+      <a href={branding.marqueeMode === 'hidden' ? '#about' : '#marquee'} className="hero-scroll uppercase tracking-wider">
         <span>{t('scrollExplore')}</span>
         <ArrowDown size={20} strokeWidth={1.5} aria-hidden="true" />
       </a>
       <span className="hero-coordinate">
-        {t('heroCoordinate').split('\n').map((line, i) => (
-          <span key={i}>
-            {line}
-            {i === 0 && <br />}
-          </span>
-        ))}
+        {t('heroCoordinate')
+          .split('\n')
+          .map((line, i) => (
+            <span key={i}>
+              {line}
+              {i === 0 && <br />}
+            </span>
+          ))}
       </span>
     </section>
   )
